@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Bem-vinda, Lívia!</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8d7e6, #d7e8f8);
+      font-family: "Georgia", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 30px;
+      color: #333;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: #a83279;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .input-box {
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      border: 2px solid #a83279;
+      outline: none;
+      width: 300px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #ff4081;
+      box-shadow: 0 0 8px rgba(255, 64, 129, 0.6);
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #a83279;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff4081;
+    }
+
+    .message {
+      margin-top: 30px;
+      padding: 20px;
+      max-width: 800px;
+      text-align: justify;
+      line-height: 1.6;
+      font-size: 1.1rem;
+      background: rgba(255,255,255,0.85);
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      white-space: pre-wrap;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    /* Animações */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: rgba(255, 64, 129, 0.7);
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Bem-vinda, Lívia! 💖</h1>
+  <div class="input-box">
+    <input type="text" id="commandInput" placeholder="Digite um comando...">
+    <button onclick="showMessage()">Enviar</button>
+  </div>
+  <div id="output" class="message"></div>
+
+  <script>
+    const messages = {
+      "gratidão": `Muito obrigado por tudo.
+Quando a vida me lançou em uma escuridão sem saída, quando a dor e o vazio já haviam roubado de mim a alegria, a paz e até mesmo a vontade de seguir, tu reapareceste… e foste como a luz que atravessa a noite mais densa. No instante em que te reencontrei, senti meu coração despertar, e junto dele, a vida voltou a pulsar em mim.
+
+Sempre te amei, e sempre te amarei. Desde que retornaste à minha história, tudo mudou: a calmaria voltou a morar em mim, o riso reencontrou sua voz, o desejo de viver floresceu novamente. Tu devolveste cor ao que era cinza, devolveste calor ao que estava frio, devolveste alma ao que se perdia em silêncio.
+
+Eu te amo com cada parte do que sou, em intensidade que ultrapassa qualquer palavra. Amo-te no agora, no ontem e no amanhã. Amo-te no silêncio dos meus pensamentos e no grito do meu coração.
+
+Obrigado por seres a minha luz, o meu refúgio e o meu renascimento. Obrigado por existires em mim, comigo e para mim.`,
+
+      "jet'aime": `Eu te amo com força que enfrenta o impossível
+Com alma entregue, com amor indizível
+Com toda a vida que há em mim
+Com todo o meu coração, enfim
+
+Perdoe os meus erros, meus tropeços
+Meus silêncios e meus segredos
+As palavras vis que dizer eu nunca quis
+Pois errei tentando fazer-te feliz
+
+Desejo-te mais que o céu deseja a estrela
+Mais que o mar anseia a lua para tê-la
+És o tempo onde meu tempo faz sentido
+O abrigo onde meu peito está rendido
+
+Teu nome é verso em minha boca calada
+Tua ausência é dor de alma apaixonada
+Tua luz me envolve e clareia o meu viver
+Teu amor me dá forças quando penso em ceder
+
+Cada batida do peito é um clamor
+Um grito silencioso chamando teu amor
+Cada dia longe do teu sorrir
+Meu coração vai deixando de existir
+
+Eu te amo mais que tudo
+Amor que é o maior do mundo
+Além da distância, do tempo, da dor
+Eu te amo na mais pura forma do amor`,
+
+      "livia": `Você é luz que ilumina o caminho
+Tens um sorriso doce e olhar de carinho
+Sua essência é forte, pura e bela
+Uma alma rara, única e singela
+
+Teu sorriso ilumina o mais escuro caminho
+E teu coração é puro, feito de carinho
+A doçura que emana de ti é sem igual
+Uma pessoa rara, de brilho celestial
+
+És estrela em meio à escuridão
+Felicidade que traz paz ao coração
+És ternura de alma linda e pura
+Você é a mais certa nas horas incertas
+
+Que o tempo preserve esse jeito único seu
+Que nunca se apague o brilho teu
+Pois ser assim é um dom precioso
+Um presente ao mundo, raro e formoso
+
+Perdoe a imperfeição da minha poesia
+Escrevo em um momento de intensa emoção
+Feliz com tua ascensão, que brilha em harmonia
+Mas tento transmitir, com palavras, a imensidão
+De algo que, no peito, transborda sem medida
+É a minha estima, que por ti é infinita`,
+
+      "semvc": `Eu sem você
+Já não sei viver
+Apenas existo
+Sem razão, sem porquê
+Preso ao fardo de sobreviver
+Sem você, sou verso sem poesia
+Sou canção sem melodia
+Sou livro sem páginas viradas
+Sou dicionário sem palavras
+Carrego um coração dilacerado
+Um espírito exausto, despedaçado
+Sorrisos vazios de alegria
+Risos que choram em agonia
+Sem você, sou mar de mágoas
+Sou cachoeira sem águas
+Sou chama que não aquece
+Sou pintura que não enobrece
+Sou luz sem brilho
+Sou trem sem trilho
+Sou amor sem paixão
+Sou tristeza no coração
+Levo uma vida sem sentido
+Num labirinto sempre perdido
+Porque isso sou eu sem você
+E é assim que fico, sem te ter`,
+
+      "porvc": `Eu faria tudo por você
+Qualquer coisa, sem temer
+Para ver teu sorriso brilhar
+E tua felicidade raiar
+
+Por você, enfrentaria o abismo mais profundo
+Moveria o mundo em um segundo
+A mais íngreme montanha escalaria
+Para estar ao teu lado dia após dia
+
+Iria para o Inferno e o Diabo enfrentaria
+Passaria pelo Purgatório e nada temeria
+Ir ao Paraíso não preciso
+Porque você é o meu paraíso
+
+Seria aquele que iria te proteger
+Que morreria por você, sem hesitar 
+Que não deixaria o mal te alcançar
+E faria você, sem medo, viver
+
+Nos dias tristes, estaria junto a ti 
+Tentando de todas as formas te fazer sorrir
+Seria seu confidente e sempre te escutaria
+E tudo que me dirias, comigo guardaria
+
+Se precisares de um refúgio, estarei aqui
+Seria seu porto seguro, estarei sempre para ti 
+E se as noites forem frias, a te assolar
+Seria eu o calor a te esquentar`
+    };
+
+    function showMessage() {
+      const input = document.getElementById("commandInput").value.trim().toLowerCase();
+      const output = document.getElementById("output");
+      if (messages[input]) {
+        output.textContent = messages[input];
+      } else {
+        output.textContent = "Comando não reconhecido. Tente: gratidão, jet'aime, livia, semvc ou porvc.";
+      }
+    }
+
+    // Criar corações flutuando
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 600);
+  </script>
+</body>
+</html>
